@@ -1,0 +1,38 @@
+{
+  "summary": "First-pass full test of Sunnah Haramain Booking. Backend: 25/25 pytest tests passed (hotels with filters/sorts/search, single hotel + 404, packages all/filter/single, 3 promos, booking creates auto-invoice + PATCH confirmed marks invoice paid, wallet deposit + mutations, jamaah create/list, dynamic-package math, reviews, admin stats/bookings/customers). Hotels seed verified at 97 (Makkah 5/4/3 = 11/14/8; Madinah 5/4/3 = 12/13/39). Frontend (mobile 390x844): Home loads with hero search, 3 promos carousel, city chips, Hotel Pilihan + Makkah/Madinah sections; quick action 'Hotel' navigates to /search; search filter chips (city/stars/distance/sort) all rendered in horizontal scrolls and update list. Hotel detail shows gallery, rating, mock map with coords, room types, 'Book via WhatsApp' button. Packages tab loads Dynamic Package Builder card + LA cards. Promo screen lists 3 codes. Wallet quick-amount SAR 500 deposit succeeded (balance SAR 500, mutation 'Top up wallet +SAR 500' visible). Profile role switcher to Travel Agent shows 'Buka Travel Dashboard' CTA; Travel & Admin dashboards render bento tiles (Admin: Total Hotel 97, Total Paket 10, Booking 1, Invoice Paid 1). No page errors / red screens.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "PATCH /api/bookings/{id}", "issue": "status accepted as raw query string with no enum validation; any string is stored. Consider Literal validation."},
+      {"endpoint": "GET /api/wallet/{user_id}", "issue": "Returns wallet object including possibly stale 'balance' field; non-blocking."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Home initial load", "issues": ["First render briefly logs a 'TypeError: Failed to fetch' warning that immediately recovers — likely due to a race during web hydration; data renders correctly after. Consider retrying once or showing a skeleton."]}
+    ],
+    "react_native_issues": [
+      {"component": "StyleSheet shadow* props", "issue": "Console warns: '\"shadow*\" style props are deprecated. Use \"boxShadow\".' across multiple screens. Reference: /app/frontend/src/theme.ts (shadow.card / shadow.soft used in (tabs)/index.tsx, search.tsx, etc.)"},
+      {"component": "props.pointerEvents", "issue": "Console warns: 'props.pointerEvents is deprecated. Use style.pointerEvents' — likely from a third-party (SafeAreaView / TouchableOpacity) or local component passing pointerEvents as prop instead of style. Reference: any component using <View pointerEvents=... />"}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_sunnah_haramain.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Migrate StyleSheet shadow props (shadowColor/shadowOffset/shadowOpacity/shadowRadius) to boxShadow in /app/frontend/src/theme.ts and any inline usage to silence deprecation warnings on web.",
+    "Replace any `pointerEvents` prop on React Native components with `style={{ pointerEvents: ... }}` per current RN guidance.",
+    "(Optional) Tighten PATCH /api/bookings status to a Literal type to reject invalid status strings."
+  ],
+  "critical_code_review_comments": [
+    "server.py uses `payload.dict()` (Pydantic v1 style) — works under current pydantic v2 fallback but consider `model_dump()` for forward compatibility.",
+    "ensure_seed() is non-idempotent only for empty collections (good). new_id() called at module import for PROMOS — fine for single instance, but if multiple workers were used IDs would be regenerated per worker; OK for current single-worker deploy.",
+    "Bookings response model omits _id correctly via response_model=Booking; other list endpoints use projection {\"_id\": 0} (good)."
+  ],
+  "updated_files": ["/app/backend/tests/test_sunnah_haramain.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "Pytest created TEST_-prefixed user (TEST_guest-<uuid>), 1 booking + invoice, 2 wallet deposits, 1 jamaah, 1 review, 1 quotation in MongoDB.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend BASE_URL via env EXPO_PUBLIC_BACKEND_URL; tests live at /app/backend/tests/test_sunnah_haramain.py and are fully reusable. Frontend tests via mobile viewport 390x844; key testIDs: home-search-bar, home-quick-{hotel|paket|builder|promo}, home-city-{semua|makkah|madinah}, home-promo-{CODE}, filter-city-*, filter-stars-*, filter-dist-*, sort-*, search-input, search-back, wallet-quick-{amount}. App is guest-mode, user_id auto-generated in AsyncStorage."
+}
