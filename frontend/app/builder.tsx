@@ -15,6 +15,7 @@ import { api, type Hotel, type Package, WHATSAPP_NUMBER } from "@/src/lib/api";
 import { getUserId } from "@/src/lib/session";
 import { exportQuotationPdf } from "@/src/lib/quotation-pdf";
 import { colors, radius, shadow, spacing } from "@/src/theme";
+import { WhatsAppButton } from "@/src/components/WhatsAppButton";
 
 export default function BuilderScreen() {
   const router = useRouter();
@@ -238,15 +239,13 @@ export default function BuilderScreen() {
             </TouchableOpacity>
             {feedback ? <Text style={s.pdfFeedback}>{feedback}</Text> : null}
 
-            <TouchableOpacity
-              style={s.bookBtn}
-              onPress={bookViaWa}
-              testID="builder-book"
-              activeOpacity={0.85}
-            >
-              <Ionicons name="logo-whatsapp" size={16} color="#fff" />
-              <Text style={s.bookText}>Konfirmasi via WhatsApp</Text>
-            </TouchableOpacity>
+            <View style={{ marginTop: spacing.lg }}>
+              <WhatsAppButton
+                label="Konfirmasi via WhatsApp"
+                onPress={bookViaWa}
+                testID="builder-book"
+              />
+            </View>
           </View>
         ) : null}
       </ScrollView>

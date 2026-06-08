@@ -16,6 +16,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { api, type Hotel, WHATSAPP_NUMBER } from "@/src/lib/api";
 import { getUserId } from "@/src/lib/session";
 import { colors, radius, shadow, spacing } from "@/src/theme";
+import { WhatsAppButton } from "@/src/components/WhatsAppButton";
 
 export default function HotelDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -230,18 +231,12 @@ export default function HotelDetail() {
             <Text style={s.ctaPriceLabel}>Mulai dari</Text>
             <Text style={s.ctaPrice}>SAR {room.price}/malam</Text>
           </View>
-          <TouchableOpacity
-            style={[s.bookBtn, busy && { opacity: 0.6 }]}
+          <WhatsAppButton
+            label={busy ? "Memproses..." : "Book via WhatsApp"}
             onPress={handleBook}
             disabled={busy}
             testID="book-now-whatsapp-btn"
-            activeOpacity={0.85}
-          >
-            <Ionicons name="logo-whatsapp" size={16} color="#fff" />
-            <Text style={s.bookBtnText}>
-              {busy ? "Memproses..." : "Book via WhatsApp"}
-            </Text>
-          </TouchableOpacity>
+          />
         </View>
       </SafeAreaView>
     </View>
