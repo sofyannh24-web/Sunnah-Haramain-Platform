@@ -1,19 +1,27 @@
 // Sunnah Haramain Booking — design tokens
-// Centralized so screens stay consistent with /app/design_guidelines.json.
+// Gold + Black elegant palette aligned to the brand logo.
 
 export const colors = {
-  primary: "#064E3B",
-  primaryHover: "#047857",
+  // Deep black for hero, headers, primary buttons
+  primary: "#0A0A0A",
+  primaryHover: "#1F1F1F",
   primaryFg: "#FFFFFF",
-  secondary: "#D4AF37",
-  secondaryHover: "#B5952F",
-  secondaryFg: "#FFFFFF",
-  background: "#FAFAFA",
+  // Rich warm gold for accents, badges, CTAs
+  secondary: "#C9A961",
+  secondaryHover: "#B8954A",
+  secondaryFg: "#0A0A0A",
+  // Warm cream background keeps cards/content readable
+  background: "#FAFAF7",
   surface: "#FFFFFF",
-  muted: "#F3F4F6",
-  textMain: "#111827",
-  textMuted: "#6B7280",
-  border: "#E5E7EB",
+  surfaceDark: "#0A0A0A",
+  muted: "#F3F1EA",
+  text_main: "#111111", // legacy alias
+  textMain: "#111111",
+  textMuted: "#6B6B6B",
+  textOnDark: "#E9E2CB",
+  border: "#E7E5DE",
+  gold: "#C9A961",
+  goldSoft: "#F5E9C4",
   success: "#10B981",
   warning: "#F59E0B",
   danger: "#EF4444",
@@ -39,17 +47,24 @@ export const spacing = {
 export const shadow = {
   card: {
     shadowColor: "#000",
-    shadowOpacity: 0.06,
+    shadowOpacity: 0.08,
     shadowOffset: { width: 0, height: 6 },
     shadowRadius: 16,
     elevation: 3,
   },
   soft: {
     shadowColor: "#000",
-    shadowOpacity: 0.04,
+    shadowOpacity: 0.05,
     shadowOffset: { width: 0, height: 2 },
     shadowRadius: 8,
     elevation: 1,
+  },
+  gold: {
+    shadowColor: "#C9A961",
+    shadowOpacity: 0.25,
+    shadowOffset: { width: 0, height: 4 },
+    shadowRadius: 12,
+    elevation: 4,
   },
 };
 
@@ -61,3 +76,7 @@ export const font = {
   small: { fontSize: 12, color: colors.textMuted },
   label: { fontSize: 11, color: colors.textMuted, letterSpacing: 0.5, textTransform: "uppercase" as const },
 };
+
+// Public logo URL also reused inside the PDF template (https-accessible).
+export const LOGO_URL =
+  "https://customer-assets.emergentagent.com/job_hajj-hotel-hub/artifacts/zzw08mn3_IMG_0015.png";

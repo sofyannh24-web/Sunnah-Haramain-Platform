@@ -296,12 +296,12 @@ const s = StyleSheet.create({
   desc: { fontSize: 13, color: colors.textMain, lineHeight: 20, marginTop: spacing.md },
   h3: { fontSize: 15, fontWeight: "700", color: colors.textMain, marginBottom: spacing.sm },
   mapMock: {
-    backgroundColor: "#ECFDF5",
+    backgroundColor: "#FFFBEB",
     borderRadius: radius.lg,
     padding: spacing.lg,
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#D1FAE5",
+    borderColor: colors.goldSoft,
   },
   mapPin: {
     width: 44,

@@ -6,6 +6,8 @@ import * as Print from "expo-print";
 import * as Sharing from "expo-sharing";
 import { Platform } from "react-native";
 
+import { LOGO_URL } from "@/src/theme";
+
 export type QuotationData = {
   id: string;
   days: number;
@@ -57,36 +59,41 @@ function buildHtml(q: QuotationData): string {
 <title>Quotation ${q.id.slice(0, 8)}</title>
 <style>
   * { box-sizing: border-box; }
-  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; color: #111827; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; color: #111; margin: 0; padding: 0; background: #FAFAF7; }
   .page { padding: 36px 44px; }
-  .header { background: #064E3B; color: #fff; padding: 24px 28px; border-radius: 14px; }
-  .brand-row { display: flex; justify-content: space-between; align-items: center; }
-  .brand-title { font-size: 22px; font-weight: 800; letter-spacing: 0.4px; }
-  .brand-sub { font-size: 12px; opacity: 0.8; margin-top: 2px; }
-  .badge { background: #D4AF37; color: #fff; padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; }
+  .header { background: #0A0A0A; color: #fff; padding: 22px 26px; border-radius: 14px; border: 1px solid #C9A961; }
+  .brand-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .brand-left { display: flex; align-items: center; gap: 14px; }
+  .logo { width: 64px; height: 64px; object-fit: contain; }
+  .brand-title { font-size: 22px; font-weight: 800; letter-spacing: 0.4px; color: #C9A961; }
+  .brand-sub { font-size: 11px; opacity: 0.7; margin-top: 2px; color: #E9E2CB; letter-spacing: 1px; text-transform: uppercase; }
+  .badge { background: #C9A961; color: #0A0A0A; padding: 8px 14px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 1px; }
   .meta { margin-top: 28px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .meta .cell { background: #F3F4F6; padding: 12px 14px; border-radius: 10px; }
-  .meta .label { font-size: 10px; color: #6B7280; text-transform: uppercase; letter-spacing: 0.8px; }
-  .meta .val { font-size: 14px; font-weight: 700; margin-top: 2px; }
-  h3 { font-size: 14px; margin: 28px 0 10px; color: #064E3B; letter-spacing: 0.3px; text-transform: uppercase; }
-  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; }
-  table th { text-align: left; background: #F9FAFB; padding: 10px 14px; font-size: 11px; color: #6B7280; text-transform: uppercase; letter-spacing: 0.8px; border-bottom: 1px solid #E5E7EB; }
-  .total-card { margin-top: 18px; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 12px; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; }
-  .total-card .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: #047857; }
-  .total-card .amt { font-size: 26px; font-weight: 800; color: #064E3B; }
-  .perpax { margin-top: 8px; font-size: 12px; color: #6B7280; text-align: right; }
-  .notes { margin-top: 22px; padding: 14px 16px; background: #FFFBEB; border-left: 4px solid #D4AF37; border-radius: 8px; font-size: 12px; color: #92400E; }
-  .footer { margin-top: 30px; text-align: center; font-size: 11px; color: #6B7280; }
-  .footer .wa { color: #064E3B; font-weight: 700; }
+  .meta .cell { background: #fff; padding: 12px 14px; border-radius: 10px; border: 1px solid #E7E5DE; border-top: 3px solid #C9A961; }
+  .meta .label { font-size: 10px; color: #6B6B6B; text-transform: uppercase; letter-spacing: 0.8px; }
+  .meta .val { font-size: 14px; font-weight: 700; margin-top: 2px; color: #0A0A0A; }
+  h3 { font-size: 13px; margin: 28px 0 10px; color: #0A0A0A; letter-spacing: 1px; text-transform: uppercase; border-left: 3px solid #C9A961; padding-left: 10px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #E7E5DE; border-radius: 10px; overflow: hidden; }
+  table th { text-align: left; background: #0A0A0A; padding: 10px 14px; font-size: 11px; color: #C9A961; text-transform: uppercase; letter-spacing: 1px; }
+  .total-card { margin-top: 18px; background: #0A0A0A; border: 1px solid #C9A961; border-radius: 12px; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; color: #fff; }
+  .total-card .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: #C9A961; }
+  .total-card .amt { font-size: 26px; font-weight: 800; color: #C9A961; }
+  .perpax { margin-top: 8px; font-size: 12px; color: #6B6B6B; text-align: right; }
+  .notes { margin-top: 22px; padding: 14px 16px; background: #FFFBEB; border-left: 4px solid #C9A961; border-radius: 8px; font-size: 12px; color: #6B5117; }
+  .footer { margin-top: 30px; text-align: center; font-size: 11px; color: #6B6B6B; padding-top: 18px; border-top: 1px solid #E7E5DE; }
+  .footer .wa { color: #0A0A0A; font-weight: 800; letter-spacing: 0.5px; }
 </style>
 </head>
 <body>
   <div class="page">
     <div class="header">
       <div class="brand-row">
-        <div>
-          <div class="brand-title">Sunnah Haramain Booking</div>
-          <div class="brand-sub">Quotation Paket Umroh — Custom Builder</div>
+        <div class="brand-left">
+          <img src="${LOGO_URL}" class="logo" alt="Sunnah Haramain"/>
+          <div>
+            <div class="brand-title">Sunnah Haramain</div>
+            <div class="brand-sub">— Quotation Custom Package —</div>
+          </div>
         </div>
         <div class="badge">QUOTATION</div>
       </div>
@@ -112,11 +119,11 @@ function buildHtml(q: QuotationData): string {
     <div class="total-card">
       <div>
         <div class="label">Total Keseluruhan</div>
-        <div style="font-size:12px;color:#065F46;margin-top:2px;">${q.pax} pax × ${q.days} hari</div>
+        <div style="font-size:12px;color:#E9E2CB;margin-top:2px;">${q.pax} pax × ${q.days} hari</div>
       </div>
       <div class="amt">SAR ${fmt(q.total)}</div>
     </div>
-    <div class="perpax">Per pax: <strong>SAR ${fmt(q.per_pax)}</strong></div>
+    <div class="perpax">Per pax: <strong style="color:#0A0A0A;">SAR ${fmt(q.per_pax)}</strong></div>
 
     <div class="notes">
       <strong>Catatan:</strong> Kuotasi berlaku 7 hari sejak tanggal terbit.
@@ -125,7 +132,7 @@ function buildHtml(q: QuotationData): string {
     </div>
 
     <div class="footer">
-      Sunnah Haramain Booking • Konfirmasi: <span class="wa">${WHATSAPP}</span>
+      Sunnah Haramain Services • Konfirmasi: <span class="wa">${WHATSAPP}</span>
       <br/>Quote ID: ${q.id}
     </div>
   </div>

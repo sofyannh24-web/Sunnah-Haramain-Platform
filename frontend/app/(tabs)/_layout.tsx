@@ -10,8 +10,8 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={({ route }) => ({
         headerShown: false,
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.textMuted,
+        tabBarActiveTintColor: colors.secondary,
+        tabBarInactiveTintColor: "rgba(233,226,203,0.55)",
         tabBarLabelStyle: { fontSize: 11, fontWeight: "600" },
         tabBarStyle: [
           styles.bar,
@@ -40,8 +40,8 @@ export default function TabsLayout() {
 
 const styles = StyleSheet.create({
   bar: {
-    backgroundColor: "#FFFFFF",
-    borderTopColor: colors.border,
+    backgroundColor: colors.primary,
+    borderTopColor: colors.secondary,
     borderTopWidth: StyleSheet.hairlineWidth,
     paddingTop: 6,
     ...(Platform.OS === "web" ? {} : {}),

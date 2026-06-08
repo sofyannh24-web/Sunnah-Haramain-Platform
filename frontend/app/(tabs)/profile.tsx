@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import {
+  Image,
   ScrollView,
   StyleSheet,
   Text,
@@ -12,6 +13,8 @@ import { Ionicons } from "@expo/vector-icons";
 
 import { colors, radius, shadow, spacing } from "@/src/theme";
 import { getRole, getUserId, setRole, type Role } from "@/src/lib/session";
+
+const LOGO = require("../../assets/images/logo.png");
 
 const ROLES: { key: Role; label: string; icon: keyof typeof Ionicons.glyphMap; desc: string }[] = [
   { key: "customer", label: "Customer / Jamaah", icon: "person", desc: "Cari hotel & paket umroh" },
@@ -53,6 +56,10 @@ export default function ProfileScreen() {
   return (
     <SafeAreaView style={s.safe} edges={["top"]}>
       <ScrollView contentContainerStyle={{ paddingBottom: 140 }}>
+        <View style={s.brandHeader}>
+          <Image source={LOGO} style={s.brandLogo} resizeMode="contain" />
+        </View>
+
         <View style={s.header}>
           <View style={s.avatar}>
             <Ionicons name="person" size={28} color="#fff" />
@@ -226,6 +233,14 @@ function SettingsRow({
 
 const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
+  brandHeader: {
+    backgroundColor: colors.primary,
+    paddingVertical: spacing.lg,
+    alignItems: "center",
+    borderBottomLeftRadius: 24,
+    borderBottomRightRadius: 24,
+  },
+  brandLogo: { width: 130, height: 50 },
   header: {
     flexDirection: "row",
     alignItems: "center",

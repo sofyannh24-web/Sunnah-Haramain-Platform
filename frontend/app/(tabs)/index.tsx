@@ -19,6 +19,7 @@ import { api, type Hotel, type Promo } from "@/src/lib/api";
 import { HotelCard } from "@/src/components/HotelCard";
 import { Chip } from "@/src/components/Chip";
 
+const LOGO = require("../../assets/images/logo.png");
 const CITY_FILTERS = ["Semua", "Makkah", "Madinah"] as const;
 
 export default function HomeScreen() {
@@ -74,10 +75,14 @@ export default function HomeScreen() {
       >
         {/* Hero */}
         <View style={s.hero}>
-          <View>
-            <Text style={s.greeting}>Assalamualaikum 👋</Text>
-            <Text style={s.title}>Cari hotel & paket{"\n"}untuk perjalanan suci Anda</Text>
+          <View style={s.brandRow}>
+            <Image source={LOGO} style={s.logo} resizeMode="contain" />
+            <View style={s.brandTag}>
+              <Text style={s.brandTagText}>PREMIUM</Text>
+            </View>
           </View>
+          <Text style={s.greeting}>Assalamualaikum 👋</Text>
+          <Text style={s.title}>Cari hotel & paket{"\n"}untuk perjalanan suci Anda</Text>
           <TouchableOpacity
             style={s.search}
             onPress={() => router.push("/search")}
@@ -113,7 +118,7 @@ export default function HomeScreen() {
                 activeOpacity={0.85}
               >
                 <View style={s.quickIcon}>
-                  <Ionicons name={q.icon as any} color={colors.primary} size={20} />
+                  <Ionicons name={q.icon as any} color={colors.secondary} size={20} />
                 </View>
                 <Text style={s.quickLabel}>{q.label}</Text>
               </TouchableOpacity>
@@ -247,7 +252,22 @@ const s = StyleSheet.create({
     borderBottomLeftRadius: 28,
     borderBottomRightRadius: 28,
   },
-  greeting: { color: "rgba(255,255,255,0.8)", fontSize: 13, marginBottom: 6 },
+  brandRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: spacing.md,
+  },
+  logo: { width: 110, height: 44 },
+  brandTag: {
+    borderWidth: 1,
+    borderColor: colors.secondary,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: radius.pill,
+  },
+  brandTagText: { color: colors.secondary, fontSize: 10, fontWeight: "800", letterSpacing: 1.5 },
+  greeting: { color: colors.secondary, fontSize: 13, marginBottom: 6, letterSpacing: 0.4 },
   title: { color: "#fff", fontSize: 22, fontWeight: "700", lineHeight: 30 },
   search: {
     flexDirection: "row",
@@ -266,7 +286,9 @@ const s = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: radius.lg,
-    backgroundColor: "#fff",
+    backgroundColor: "rgba(201,169,97,0.12)",
+    borderWidth: 1,
+    borderColor: "rgba(201,169,97,0.4)",
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 6,
