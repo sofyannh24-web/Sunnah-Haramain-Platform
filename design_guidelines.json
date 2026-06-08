@@ -1,0 +1,75 @@
+{
+  "theme": "Light",
+  "archetype": "Archetype 1: Organic & Earthy (Islamic Premium Variant)",
+  "vibe": "Spiritual, calm, premium, trustworthy, and modern.",
+  "colors": {
+    "primary": "#064E3B",
+    "primary_hover": "#047857",
+    "primary_foreground": "#FFFFFF",
+    "secondary": "#D4AF37",
+    "secondary_hover": "#B5952F",
+    "secondary_foreground": "#FFFFFF",
+    "background": "#FAFAFA",
+    "surface": "#FFFFFF",
+    "muted": "#F3F4F6",
+    "text_main": "#111827",
+    "text_muted": "#6B7280",
+    "border": "#E5E7EB",
+    "success": "#10B981",
+    "warning": "#F59E0B"
+  },
+  "typography": {
+    "heading_font": "Outfit",
+    "body_font": "Plus Jakarta Sans",
+    "scales": {
+      "h1": "text-3xl font-bold tracking-tight",
+      "h2": "text-2xl font-semibold tracking-tight",
+      "h3": "text-xl font-semibold",
+      "h4": "text-lg font-medium",
+      "body": "text-sm text-text_main leading-relaxed",
+      "small": "text-xs text-text_muted uppercase tracking-wider"
+    }
+  },
+  "layout_spacing": {
+    "grid_system": "8pt grid. Mobile-first layout constraint. Use max-w-md mx-auto for desktop container to simulate mobile app experience if rendered on web.",
+    "padding": "p-4 to p-6 for general containers to allow generous breathing room.",
+    "touch_targets": "Minimum 44px for buttons, links, and icons (p-3 for icon buttons).",
+    "bottom_nav": "Fixed bottom inset with 5 tabs: Home, Packages, Bookings, Wallet, Profile. Use glassmorphism backdrop-blur-md bg-white/90."
+  },
+  "components": {
+    "buttons": "Shadcn Button heavily rounded (rounded-full). Primary actions use Emerald green. Secondary/Premium actions use Gold.",
+    "cards": "Hotel/Package lists use full-width cards with large image covers. `rounded-2xl` for soft premium feel. Shadows should be highly diffuse: `shadow-[0_4px_20px_rgba(0,0,0,0.04)]`.",
+    "search_bar": "Pill-style search bar (rounded-full) spanning full width of the mobile view.",
+    "filters": "Horizontal scroll chips without wrapping (`whitespace-nowrap overflow-x-auto no-scrollbar`). Active state: Primary color background. Inactive: Muted background.",
+    "bottom_sheet": "Use Shadcn Drawer (or Dialog styled as bottom sheet) for filters, date pickers, and package builder wizard.",
+    "date_picker": "Shadcn Calendar embedded in a bottom sheet/drawer.",
+    "tabs": "Shadcn Tabs with custom styling (override h-9 to h-auto). Used for Package tabs (Land Arrangement, Handling, Transport)."
+  },
+  "iconography": "lucide-react",
+  "media": {
+    "mecca_kaaba": [
+      "https://images.unsplash.com/photo-1627728734379-a5f8c099763e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHwyfHxNZWNjYSUyMEthYWJhfGVufDB8fHx8MTc4MDk0OTI3Nnww&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1592326871020-04f58c1a52f3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHwzfHxNZWNjYSUyMEthYWJhfGVufDB8fHx8MTc4MDk0OTI3Nnww&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1513072064285-240f87fa81e8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHw0fHxNZWNjYSUyMEthYWJhfGVufDB8fHx8MTc4MDk0OTI3Nnww&ixlib=rb-4.1.0&q=85"
+    ],
+    "medina_nabawi": [
+      "https://images.unsplash.com/photo-1605976528013-638e49b6599f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2ODl8MHwxfHNlYXJjaHw0fHxNYXNqaWQlMjBOYWJhd2klMjBNZWRpbmF8ZW58MHx8fHwxNzgwOTQ5Mjc2fDA&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1646424857576-2a66db82a65c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2ODl8MHwxfHNlYXJjaHwzfHxNYXNqaWQlMjBOYWJhd2klMjBNZWRpbmF8ZW58MHx8fHwxNzgwOTQ5Mjc2fDA&ixlib=rb-4.1.0&q=85"
+    ],
+    "hotels": [
+      "https://images.pexels.com/photos/237371/pexels-photo-237371.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "https://images.unsplash.com/photo-1611892440504-42a792e24d32?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBob3RlbCUyMHJvb218ZW58MHx8fHwxNzgwOTQ5Mjc2fDA&ixlib=rb-4.1.0&q=85",
+      "https://images.pexels.com/photos/97083/pexels-photo-97083.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    ],
+    "transport_bus": [
+      "https://images.unsplash.com/photo-1605068263928-dc295689add1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODh8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBwYXNzZW5nZXIlMjBidXN8ZW58MHx8fHwxNzgwOTQ5Mjc2fDA&ixlib=rb-4.1.0&q=85"
+    ]
+  },
+  "specific_instructions_to_main_agent": {
+    "booking_flow": "Implement the main booking action to redirect to WhatsApp via URL: `https://wa.me/966591341458` with pre-filled message text. No actual payment gateway needed.",
+    "role_switcher": "Create a manual guest mode / role switcher in the Profile section allowing toggle between Customer, Travel Agent, and Admin roles. Views should change conditionally based on this state.",
+    "map_mock": "Do not implement Google Maps. Mock map locations using static placeholder UI (e.g., a green pin icon and text indicating 'X meters to Haram').",
+    "b2b_dashboard": "Travel Agent dashboard uses Bento-grid layout for 'manage booking', 'jamaah', 'invoice' metrics. Admin Dashboard similar but for 'hotels', 'approvals', 'customers'.",
+    "testing": "All interactive buttons, inputs, dropdowns, links MUST have kebab-case, role-based `data-testid` attributes (e.g., `data-testid=\"book-now-whatsapp-btn\"`)."
+  }
+}
