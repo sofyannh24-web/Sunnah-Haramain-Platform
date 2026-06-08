@@ -22,9 +22,10 @@ export const colors = {
   border: "#E7E5DE",
   gold: "#C9A961",
   goldSoft: "#F5E9C4",
-  success: "#10B981",
-  warning: "#F59E0B",
-  danger: "#EF4444",
+  goldDeep: "#8C7530",
+  success: "#C9A961",
+  warning: "#B8860B",
+  danger: "#7C2D12",
 };
 
 export const radius = {

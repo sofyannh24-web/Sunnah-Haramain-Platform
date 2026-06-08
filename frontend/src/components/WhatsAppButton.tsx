@@ -66,7 +66,7 @@ export function WhatsAppButton({ label, onPress, disabled, testID }: Props) {
         style={styles.btn}
       >
         <View style={styles.content}>
-          <Ionicons name="logo-whatsapp" size={16} color="#fff" />
+          <Ionicons name="logo-whatsapp" size={16} color={colors.secondary} />
           <Text style={styles.label}>{label}</Text>
         </View>
         <Animated.View pointerEvents="none" style={[styles.shimmerWrap, shimmerStyle]}>
@@ -97,12 +97,12 @@ const styles = StyleSheet.create({
     elevation: 6,
   },
   btn: {
-    backgroundColor: "#25D366",
+    backgroundColor: "#0A0A0A",
     borderRadius: radius.pill,
     paddingVertical: 13,
     overflow: "hidden",
-    borderWidth: 1,
-    borderColor: "rgba(201,169,97,0.55)",
+    borderWidth: 1.5,
+    borderColor: colors.secondary,
   },
   content: {
     flexDirection: "row",
@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 8,
   },
-  label: { color: "#fff", fontWeight: "700", fontSize: 13, letterSpacing: 0.3 },
+  label: { color: colors.secondary, fontWeight: "700", fontSize: 13, letterSpacing: 0.4 },
   shimmerWrap: {
     position: "absolute",
     top: 0,

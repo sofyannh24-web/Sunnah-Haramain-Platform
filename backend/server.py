@@ -150,6 +150,7 @@ HOTEL_IMAGES_MADINAH = [
 ]
 ROOM_IMG = "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=80"
 BUS_IMG = "https://images.unsplash.com/photo-1605068263928-dc295689add1?auto=format&fit=crop&w=1200&q=80"
+SEED_VERSION = "2026-06-08-gold-v2"
 
 MAKKAH_5 = [
     "Makkah Clock Royal Tower, A Fairmont Hotel",
@@ -247,7 +248,12 @@ def build_hotel(name: str, city: str, stars: int, idx: int) -> dict:
     distance = {5: 80, 4: 320, 3: 700}[stars] + (idx * 25)
     rating = round(min(4.95, 3.8 + (stars - 3) * 0.4 + (idx % 3) * 0.05), 2)
     reviews = 120 + idx * 37 + stars * 80
-    images = HOTEL_IMAGES_MAKKAH if city == "Makkah" else HOTEL_IMAGES_MADINAH
+    pool = HOTEL_IMAGES_MAKKAH if city == "Makkah" else HOTEL_IMAGES_MADINAH
+    # Deterministic per-hotel cover + 2 follow-ups for gallery variety.
+    primary = pool[idx % len(pool)]
+    secondary = pool[(idx + 2) % len(pool)]
+    tertiary = pool[(idx + 4) % len(pool)]
+    images = [primary, secondary, tertiary]
     fac = {5: FACILITIES_5, 4: FACILITIES_4, 3: FACILITIES_3}[stars]
     promo = None
     if idx % 5 == 0:
@@ -397,27 +403,34 @@ PROMOS = [
 
 
 async def ensure_seed():
-    hotels_count = await db.hotels.count_documents({})
-    if hotels_count == 0:
-        docs = []
-        groups = [
-            (MAKKAH_5, "Makkah", 5),
-            (MAKKAH_4, "Makkah", 4),
-            (MAKKAH_3, "Makkah", 3),
-            (MADINAH_5, "Madinah", 5),
-            (MADINAH_4, "Madinah", 4),
-            (MADINAH_3, "Madinah", 3),
-        ]
-        for names, city, stars in groups:
-            for i, name in enumerate(names):
-                docs.append(build_hotel(name, city, stars, i))
-        await db.hotels.insert_many(docs)
-        logging.info("Seeded %s hotels", len(docs))
+    meta = await db.meta.find_one({"_id": "seed"})
+    if meta and meta.get("version") == SEED_VERSION:
+        return
+    # Wipe stale collections so the gold/elegant pool replaces the old images.
+    await db.hotels.delete_many({})
+    await db.packages.delete_many({})
+    await db.promos.delete_many({})
 
-    if await db.packages.count_documents({}) == 0:
-        await db.packages.insert_many(seed_packages())
-    if await db.promos.count_documents({}) == 0:
-        await db.promos.insert_many(PROMOS)
+    docs = []
+    groups = [
+        (MAKKAH_5, "Makkah", 5),
+        (MAKKAH_4, "Makkah", 4),
+        (MAKKAH_3, "Makkah", 3),
+        (MADINAH_5, "Madinah", 5),
+        (MADINAH_4, "Madinah", 4),
+        (MADINAH_3, "Madinah", 3),
+    ]
+    for names, city, stars in groups:
+        for i, name in enumerate(names):
+            docs.append(build_hotel(name, city, stars, i))
+    await db.hotels.insert_many(docs)
+    logging.info("Seeded %s hotels", len(docs))
+
+    await db.packages.insert_many(seed_packages())
+    await db.promos.insert_many(PROMOS)
+    await db.meta.update_one(
+        {"_id": "seed"}, {"$set": {"version": SEED_VERSION}}, upsert=True
+    )
 
 
 # ---------- routes ----------

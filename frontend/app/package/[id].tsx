@@ -257,7 +257,7 @@ const s = StyleSheet.create({
   bookBtn: {
     flexDirection: "row",
     gap: 6,
-    backgroundColor: "#25D366",
+    backgroundColor: colors.primary,
     paddingHorizontal: 18,
     paddingVertical: 12,
     borderRadius: radius.pill,

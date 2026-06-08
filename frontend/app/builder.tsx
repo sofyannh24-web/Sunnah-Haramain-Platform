@@ -438,7 +438,7 @@ const s = StyleSheet.create({
     marginTop: spacing.lg,
     flexDirection: "row",
     gap: 6,
-    backgroundColor: "#25D366",
+    backgroundColor: colors.primary,
     paddingVertical: 12,
     borderRadius: radius.pill,
     alignItems: "center",
