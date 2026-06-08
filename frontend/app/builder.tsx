@@ -13,6 +13,7 @@ import { Ionicons } from "@expo/vector-icons";
 
 import { api, type Hotel, type Package, WHATSAPP_NUMBER } from "@/src/lib/api";
 import { getUserId } from "@/src/lib/session";
+import { exportQuotationPdf } from "@/src/lib/quotation-pdf";
 import { colors, radius, shadow, spacing } from "@/src/theme";
 
 export default function BuilderScreen() {
@@ -28,6 +29,8 @@ export default function BuilderScreen() {
   const [pax, setPax] = useState(4);
   const [quotation, setQuotation] = useState<any | null>(null);
   const [busy, setBusy] = useState(false);
+  const [pdfBusy, setPdfBusy] = useState(false);
+  const [feedback, setFeedback] = useState<string | null>(null);
 
   useEffect(() => {
     Promise.all([
@@ -46,6 +49,7 @@ export default function BuilderScreen() {
 
   const generate = async () => {
     setBusy(true);
+    setFeedback(null);
     try {
       const uid = await getUserId();
       const q = await api.dynamicPackage({
@@ -60,6 +64,32 @@ export default function BuilderScreen() {
       setQuotation(q);
     } finally {
       setBusy(false);
+    }
+  };
+
+  const downloadPdf = async () => {
+    if (!quotation) return;
+    setPdfBusy(true);
+    setFeedback(null);
+    try {
+      await exportQuotationPdf({
+        id: quotation.id,
+        days,
+        pax,
+        total: quotation.total,
+        per_pax: quotation.per_pax,
+        breakdown: quotation.breakdown,
+        hotel_name: hotels.find((h) => h.id === hotelId)?.name,
+        transport_name: transports.find((t) => t.id === transportId)?.title,
+        handling_name: handlings.find((h) => h.id === handlingId)?.title,
+        muthawwif,
+        created_at: quotation.created_at,
+      });
+      setFeedback("Quotation PDF siap dibagikan.");
+    } catch (e: any) {
+      setFeedback(e?.message ?? "Gagal membuat PDF");
+    } finally {
+      setPdfBusy(false);
     }
   };
 
@@ -193,6 +223,20 @@ export default function BuilderScreen() {
               <Text style={s.quoteLabel}>Per pax</Text>
               <Text style={s.quoteVal}>SAR {quotation.per_pax.toLocaleString("id-ID")}</Text>
             </View>
+
+            <TouchableOpacity
+              style={[s.pdfBtn, pdfBusy && { opacity: 0.6 }]}
+              onPress={downloadPdf}
+              disabled={pdfBusy}
+              testID="builder-download-pdf"
+              activeOpacity={0.85}
+            >
+              <Ionicons name="document-text" size={16} color={colors.primary} />
+              <Text style={s.pdfText}>
+                {pdfBusy ? "Menyiapkan PDF..." : "Download / Share Quotation PDF"}
+              </Text>
+            </TouchableOpacity>
+            {feedback ? <Text style={s.pdfFeedback}>{feedback}</Text> : null}
 
             <TouchableOpacity
               style={s.bookBtn}
@@ -402,4 +446,18 @@ const s = StyleSheet.create({
     justifyContent: "center",
   },
   bookText: { color: "#fff", fontWeight: "700" },
+  pdfBtn: {
+    marginTop: spacing.lg,
+    flexDirection: "row",
+    gap: 6,
+    backgroundColor: "#fff",
+    paddingVertical: 12,
+    borderRadius: radius.pill,
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 1.5,
+    borderColor: colors.primary,
+  },
+  pdfText: { color: colors.primary, fontWeight: "700" },
+  pdfFeedback: { marginTop: 6, fontSize: 12, color: colors.success, textAlign: "center" },
 });
