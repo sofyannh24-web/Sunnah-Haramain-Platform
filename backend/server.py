@@ -150,7 +150,51 @@ HOTEL_IMAGES_MADINAH = [
 ]
 ROOM_IMG = "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=80"
 BUS_IMG = "https://images.unsplash.com/photo-1605068263928-dc295689add1?auto=format&fit=crop&w=1200&q=80"
-SEED_VERSION = "2026-06-08-gold-v2"
+SEED_VERSION = "2026-06-08-gold-v4-rooms"
+
+# Per-hotel overrides: name → { cover image + room pricing in SAR/night, FB Far East}
+HOTEL_OVERRIDES: dict[str, dict] = {
+    "Makkah Clock Royal Tower, A Fairmont Hotel": {
+        "image": "https://customer-assets.emergentagent.com/job_hajj-hotel-hub/artifacts/s4gtd0gb_IMG_0147.jpeg",
+        "rooms": [
+            {"type": "Double FB Far East", "price": 1580, "capacity": 2},
+            {"type": "Triple FB Far East", "price": 1900, "capacity": 3},
+            {"type": "Quad FB Far East", "price": 2240, "capacity": 4},
+        ],
+    },
+    "Swissôtel Makkah": {
+        "image": "https://customer-assets.emergentagent.com/job_hajj-hotel-hub/artifacts/ajfvkh13_IMG_0148.jpeg",
+        "rooms": [
+            {"type": "Double FB Far East", "price": 1400, "capacity": 2},
+            {"type": "Triple FB Far East", "price": 1700, "capacity": 3},
+            {"type": "Quad FB Far East", "price": 2000, "capacity": 4},
+        ],
+    },
+    "Swissôtel Al Maqam Makkah": {
+        "image": "https://customer-assets.emergentagent.com/job_hajj-hotel-hub/artifacts/s2219o9o_IMG_0149.jpeg",
+        "rooms": [
+            {"type": "Double FB Far East", "price": 1380, "capacity": 2},
+            {"type": "Triple FB Far East", "price": 1680, "capacity": 3},
+            {"type": "Quad FB Far East", "price": 1980, "capacity": 4},
+        ],
+    },
+    "Pullman ZamZam Makkah": {
+        "image": "https://customer-assets.emergentagent.com/job_hajj-hotel-hub/artifacts/7o5zv163_IMG_0150.jpeg",
+        "rooms": [
+            {"type": "Double FB Far East", "price": 1300, "capacity": 2},
+            {"type": "Triple FB Far East", "price": 1550, "capacity": 3},
+            {"type": "Quad FB Far East", "price": 1800, "capacity": 4},
+        ],
+    },
+    "Conrad Makkah": {
+        "image": "https://customer-assets.emergentagent.com/job_hajj-hotel-hub/artifacts/dfdgkiiw_IMG_0151.jpeg",
+        "rooms": [
+            {"type": "Double FB Far East", "price": 1100, "capacity": 2},
+            {"type": "Triple FB Far East", "price": 1300, "capacity": 3},
+            {"type": "Quad FB Far East", "price": 1600, "capacity": 4},
+        ],
+    },
+}
 
 MAKKAH_5 = [
     "Makkah Clock Royal Tower, A Fairmont Hotel",
@@ -249,10 +293,26 @@ def build_hotel(name: str, city: str, stars: int, idx: int) -> dict:
     rating = round(min(4.95, 3.8 + (stars - 3) * 0.4 + (idx % 3) * 0.05), 2)
     reviews = 120 + idx * 37 + stars * 80
     pool = HOTEL_IMAGES_MAKKAH if city == "Makkah" else HOTEL_IMAGES_MADINAH
-    # Deterministic per-hotel cover + 2 follow-ups for gallery variety.
     primary = pool[idx % len(pool)]
     secondary = pool[(idx + 2) % len(pool)]
     tertiary = pool[(idx + 4) % len(pool)]
+
+    override = HOTEL_OVERRIDES.get(name)
+    if override:
+        # Real hotel photo leads the gallery, then two generic shots for variety.
+        primary = override["image"]
+        rooms = [
+            {**r, "image": override["image"]} for r in override["rooms"]
+        ]
+        price_per_night = min(r["price"] for r in override["rooms"])
+    else:
+        rooms = [
+            {"type": "Quad Room", "price": base_price, "capacity": 4, "image": ROOM_IMG},
+            {"type": "Triple Room", "price": int(base_price * 1.15), "capacity": 3, "image": ROOM_IMG},
+            {"type": "Double Room", "price": int(base_price * 1.4), "capacity": 2, "image": ROOM_IMG},
+        ]
+        price_per_night = base_price + idx * 18
+
     images = [primary, secondary, tertiary]
     fac = {5: FACILITIES_5, 4: FACILITIES_4, 3: FACILITIES_3}[stars]
     promo = None
@@ -262,11 +322,6 @@ def build_hotel(name: str, city: str, stars: int, idx: int) -> dict:
         promo = "Flash Sale -10%"
     coords = {"lat": 21.4225 if city == "Makkah" else 24.4672,
               "lng": 39.8262 if city == "Makkah" else 39.6111}
-    rooms = [
-        {"type": "Quad Room", "price": base_price, "capacity": 4, "image": ROOM_IMG},
-        {"type": "Triple Room", "price": int(base_price * 1.15), "capacity": 3, "image": ROOM_IMG},
-        {"type": "Double Room", "price": int(base_price * 1.4), "capacity": 2, "image": ROOM_IMG},
-    ]
     landmark = "Masjidil Haram" if city == "Makkah" else "Masjid Nabawi"
     return {
         "id": new_id(),
@@ -276,7 +331,7 @@ def build_hotel(name: str, city: str, stars: int, idx: int) -> dict:
         "rating": rating,
         "review_count": reviews,
         "distance_m": distance,
-        "price_per_night": base_price + idx * 18,
+        "price_per_night": price_per_night,
         "promo": promo,
         "images": images,
         "description": (
